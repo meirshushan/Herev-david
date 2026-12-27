@@ -6,8 +6,8 @@ android {
     applicationId "il.openworld.herevdavid"
     minSdk 26
     targetSdk 35
-    versionCode 48
-    versionName "48"
+    versionCode 49
+    versionName "49"
   }
   signingConfigs {
     test { storeFile file("test.keystore"); storePassword "herevdavid"; keyAlias "test"; keyPassword "herevdavid" }
