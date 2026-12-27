@@ -1,0 +1,17 @@
+{
+  "name": "herev-david",
+  "productName": "Herev David",
+  "version": "48.0.0",
+  "description": "Herev David",
+  "author": "Open World",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "build": "electron-builder --win portable --publish never" },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "il.openworld.herevdavid",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "www/**/*", "icon.png"],
+    "win": { "icon": "icon.png", "target": "portable" },
+    "portable": { "artifactName": "Herev-David-PC.exe" }
+  }
+}
