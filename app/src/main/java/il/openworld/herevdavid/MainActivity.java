@@ -97,6 +97,7 @@ public class MainActivity extends Activity {
         @Override public void onStop(String id, boolean interrupted) { js("HDvoice", id, "end"); }
       });
     });
+    web.clearCache(true); // an update must never show yesterday's files
     web.loadUrl("https://" + HOST + "/assets/www/index.html");
   }
 

@@ -18,8 +18,10 @@ jobs:
           mkdir -p out
           gradle --no-daemon :app:assembleRelease
           cp app/build/outputs/apk/release/app-release.apk out/Herev-David.apk
+          V=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' app/build.gradle)
+          cp out/Herev-David.apk "out/Herev-David-$V.apk"
       - uses: actions/upload-artifact@v4
-        with: { name: android, path: out/Herev-David.apk }
+        with: { name: android, path: out/*.apk }
   windows:
     runs-on: windows-latest
     steps:
