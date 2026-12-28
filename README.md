@@ -5,3 +5,8 @@
 - המשחק: `app/src/main/assets/www/index.html`
 - כל עדכון ב־`main` בונה לבד APK ו־EXE. הקבצים מופיעים תחת **Releases**
 - החתימה שב־`app/test.keystore` היא לבדיקות בלבד. לחנות צריך חתימה חדשה שנשמרת בסוד
+
+## קרדיטים לחומרים חופשיים
+- חומרים מצולמים: Poly Haven, רישיון CC0.
+- קולות: OpenGameArt, רישיון CC0.
+- תנועת אדם: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. המרת BVH: Bruce Hahne.
