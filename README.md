@@ -10,3 +10,4 @@
 - חומרים מצולמים: Poly Haven, רישיון CC0.
 - קולות: OpenGameArt, רישיון CC0.
 - תנועת אדם: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. המרת BVH: Bruce Hahne.
+- מבנה הפנים: MakeHuman, רישיון CC0.
