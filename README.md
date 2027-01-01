@@ -12,3 +12,4 @@
 - תנועת אדם: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. המרת BVH: Bruce Hahne.
 - מבנה הפנים: MakeHuman, רישיון CC0.
 - דמויות, עצים, תריסים ומזגנים (גרסה 65): Poly Haven, Mint ו־Anvol, רישיון CC0, מתוך האוסף real-3d-models. עובדו והותאמו למשחק.
+- אנשים ותנועות אדם (גרסה 75): Microsoft Rocketbox, רישיון MIT, Copyright (c) 2020 Microsoft. הנוסח המלא בקובץ `LICENSE-ROCKETBOX.md`. עובדו והותאמו למשחק.
