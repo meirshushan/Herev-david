@@ -92,9 +92,9 @@ public class MainActivity extends Activity {
       if (!ttsReady) return;
       tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
         @Override public void onStart(String id) { js("HDvoice", id, "start"); }
-        @Override public void onDone(String id) { js("HDvoice", id, "end"); }
-        @Override public void onError(String id) { js("HDvoice", id, "error"); }
-        @Override public void onStop(String id, boolean interrupted) { js("HDvoice", id, "end"); }
+        @Override public void onDone(String id) { if (id.startsWith("f:")) made(id.substring(2), true); else js("HDvoice", id, "end"); }
+        @Override public void onError(String id) { if (id.startsWith("f:")) made(id.substring(2), false); else js("HDvoice", id, "error"); }
+        @Override public void onStop(String id, boolean interrupted) { if (id.startsWith("f:")) made(id.substring(2), false); else js("HDvoice", id, "end"); }
       });
     });
     web.clearCache(true); // an update must never show yesterday's files
@@ -147,6 +147,35 @@ public class MainActivity extends Activity {
   }
 
   /** calls window[fn](...args) with every argument passed as a quoted string */
+  private java.io.File clip(String id) { return new java.io.File(getCacheDir(), "say_" + id.replaceAll("[^A-Za-z0-9]", "") + ".wav"); }
+
+  /** a line that the phone spoke into a file goes to the game as sound, and the file is removed */
+  private void made(String id, boolean ok) {
+    java.io.File f = clip(id);
+    String out = "";
+    if (ok && f.length() > 44 && f.length() < 12000000) {
+      byte[] raw = new byte[(int) f.length()];
+      try (java.io.DataInputStream in = new java.io.DataInputStream(new java.io.FileInputStream(f))) {
+        in.readFully(raw);
+        out = Base64.encodeToString(raw, Base64.NO_WRAP);
+      } catch (Exception e) { out = ""; }
+    }
+    f.delete();
+    js("HDwav", id, out);
+  }
+
+  private java.util.List<android.speech.tts.Voice> hebrew() {
+    java.util.List<android.speech.tts.Voice> l = new ArrayList<>();
+    try {
+      for (android.speech.tts.Voice v : tts.getVoices()) {
+        String g = v.getLocale().getLanguage();
+        boolean missing = v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED);
+        if (!missing && (g.equals("iw") || g.equals("he") || g.equals("heb"))) l.add(v);
+      }
+    } catch (Exception ignored) { }
+    return l;
+  }
+
   private void js(String fn, String... a) {
     StringBuilder q = new StringBuilder("window." + fn + "&&window." + fn + "(");
     for (int i = 0; i < a.length; i++) q.append(i > 0 ? "," : "").append(JSONObject.quote(a[i]));
@@ -204,6 +233,23 @@ public class MainActivity extends Activity {
       Bundle p = new Bundle();
       p.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, vol);
       if (tts.speak(text, TextToSpeech.QUEUE_ADD, p, id) != TextToSpeech.SUCCESS) js("HDvoice", id, "error");
+    }
+    /** the names of the Hebrew voices on this phone */
+    @JavascriptInterface public String voices() {
+      org.json.JSONArray a = new org.json.JSONArray();
+      if (ttsReady) for (android.speech.tts.Voice v : hebrew()) a.put(v.getName());
+      return a.toString();
+    }
+    /** the same line as say(), but returned to the game as sound */
+    @JavascriptInterface public void make(String id, String text, float rate, float pitch, String voice) {
+      if (!ttsReady) { js("HDwav", id, ""); return; }
+      try {
+        tts.setLanguage(Locale.forLanguageTag("he-IL"));
+        for (android.speech.tts.Voice v : hebrew()) if (v.getName().equals(voice)) { tts.setVoice(v); break; }
+        tts.setSpeechRate(rate);
+        tts.setPitch(pitch);
+        if (tts.synthesizeToFile(text, new Bundle(), clip(id), "f:" + id) != TextToSpeech.SUCCESS) js("HDwav", id, "");
+      } catch (Exception e) { js("HDwav", id, ""); }
     }
     @JavascriptInterface public void hush() { if (ttsReady) tts.stop(); }
     /** saves a picture, a clip or a backup that the player made into the phone's Downloads folder */
